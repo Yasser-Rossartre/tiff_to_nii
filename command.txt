@@ -1,0 +1,1 @@
+python tif_to_nii.py --data_dir ./data --out_dir ./output --axis 0
