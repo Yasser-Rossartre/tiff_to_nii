@@ -45,7 +45,7 @@ def transfer_3d(img_path,args):
     # 沿指定轴堆叠所有图片
     img = np.stack(pages, axis=args.axis)
     # 保存为NIfTI格式文件
-    out_name = os.path.basename(os.path.normpath(img_path)) + '.nii.gz'
+    out_name = os.path.splitext(os.path.basename(os.path.normpath(img_path)))[0] + '.nii.gz'
     nib.Nifti1Image(img, None).to_filename(os.path.join(args.out_dir, out_name))
     print(f"输出NIfTI文件: {out_name}, 形状: {img.shape}")
     return 0
@@ -64,7 +64,7 @@ def transfer_2d(dir_path, args):
     # 沿指定轴堆叠所有图片
     img = np.stack(imgs, axis=args.axis)
     # 保存为NIfTI格式文件
-    out_name = os.path.basename(os.path.normpath(dir_path)) + '.nii.gz'
+    out_name = os.path.splitext(os.path.basename(os.path.normpath(dir_path)))[0] + '.nii.gz'
     nib.Nifti1Image(img, None).to_filename(os.path.join(args.out_dir, out_name))
     print(f"输出NIfTI文件: {out_name}, 形状: {img.shape}")
     return 0
